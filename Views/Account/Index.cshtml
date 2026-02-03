@@ -1,0 +1,78 @@
+﻿@model personal_website.Models.Account.AccountPageVm
+
+<section class="account">
+    <div class="account-card">
+        <h2 class="account-title">Account</h2>
+
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <p class="account-info">
+                Logged in as <b>@User.Identity!.Name</b>
+            </p>
+
+            <form asp-controller="Account" asp-action="Logout" method="post" class="account-form">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="submit-btn">Logout</button>
+            </form>
+        }
+        else
+        {
+            <div class="account-tabs">
+                <a class="@(Model.ActiveTab == "login" ? "active" : "navigation")" href="/Account?tab=login">Login</a>
+                <a class="@(Model.ActiveTab == "register" ? "active" : "navigation")" href="/Account?tab=register">Register</a>
+            </div>
+
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div class="account-errors">
+                    @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <p>@err.ErrorMessage</p>
+                    }
+                </div>
+            }
+
+            @if (Model.ActiveTab == "login")
+            {
+                <form asp-controller="Account" asp-action="Login" method="post" class="account-form">
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input name="Login.Email" type="email" value="@Model.Login.Email" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input name="Login.Password" type="password" required />
+                    </div>
+
+                    <button type="submit" class="submit-btn">Login</button>
+                </form>
+            }
+            else
+            {
+                <form asp-controller="Account" asp-action="Register" method="post" class="account-form">
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input name="Register.Email" type="email" value="@Model.Register.Email" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input name="Register.Password" type="password" required minlength="6" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Confirm Password</label>
+                        <input name="Register.ConfirmPassword" type="password" required minlength="6" />
+                    </div>
+
+                    <button type="submit" class="submit-btn">Register</button>
+                </form>
+            }
+        }
+    </div>
+</section>

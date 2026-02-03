@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="bg">
+x
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link href="~/css/style.css" rel="stylesheet">
+    <title>Home</title>
+</head>
+
+<body>
+    <main>
+        <section class="home">
+            <div class="section1">
+                <p>WELCOME TO MY WEBSITE</p>
+            </div>
+
+        </section>
+
+        <section class="container1">
+            <div class="section2">
+                <h2>About Me</h2>
+                <p>
+                    I am currently a stydent at New Bulgarian University styding Information Technology.
+                    In my opinion ICT challenges your minds in many different ways and is a representation of how a
+                    thought can become reality. I have a passion for problem-solving and enjoy working on complex challenges.
+                </p>
+
+                <p>
+                    Langueges and skills:
+                    <ul>
+                        <li>Web Development (HTML, CSS, JavaScript)</li>
+                        <li>SQL</li>
+                        <li>C++</li>
+                        <li>Python</li>
+                        <li>Problem-solving</li>
+                    </ul>
+                </p>
+
+            </div>
+            <img src="/images/sabrina.jpg" class="profile-photo">
+        </section>
+
+        <section class="container1">
+            <div class="section2">
+                <h3>Downloads</h3>
+                <p>
+                    Project Documentation (PDF)
+                    <ul>
+                        <a class="element" href="~/files/documents/project-doc.pdf" download>Download</a>
+                    </ul>
+                </p>
+                <p>
+                    CV (PDF)
+                    <ul>
+                        <a  class="element" href="~/files/documents/cv.pdf" download>Download</a>
+                    </ul>
+                </p>
+            </div>
+        </section>
+
+
+        <section class="container1">
+            <div class="section2">
+                <h3>Hobbies</h3>
+                <p>
+                    In my free time i enjoy doing someting relaxing but also productive, like:
+                    <ul>
+                        <li>Reading</li>
+                        <li>Photography</li>
+                        <li>Digital Design and Drawing</li>
+                    </ul>
+                </p>
+                <a class="element" asp-controller="Home" asp-action="Gallery">View Gallery</a>
+            </div>
+            <div class="photo">
+                <img src="/images/background.jpg">
+
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>

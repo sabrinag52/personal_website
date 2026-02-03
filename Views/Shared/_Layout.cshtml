@@ -1,0 +1,34 @@
+﻿<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Sabrina Gavazova</title>
+
+    <link rel="stylesheet" href="~/css/style.css" />
+
+</head>
+<body>
+
+    <header>
+        <nav>
+            <b>Sabrina Gavazova</b>
+
+            <a class="navigation" asp-controller="Home" asp-action="Index">Home</a>
+            <a class="navigation" asp-controller="Home" asp-action="Gallery">Gallery</a>
+            <a class="navigation" asp-controller="Home" asp-action="Feedback">Feedback</a>
+
+            <a class="navigation" asp-controller="Account" asp-action="Index">Account</a>
+        </nav>
+    </header>
+
+
+    @RenderBody()
+
+    <footer>
+        <p>&copy; 2025 NBU</p>
+    </footer>
+
+</body>
+</html>
+

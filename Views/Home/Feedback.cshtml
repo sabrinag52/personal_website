@@ -1,0 +1,61 @@
+﻿<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+    <meta charset="UFT-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Comptible" content="ie=edge">
+    <link href="~/css/style.css" rel="stylesheet">
+    <title>Feedback</title>
+</head>
+
+<body>
+    <main>
+
+        <div class="container1">
+            <div class="section2">
+                <h3>Leave Your Feedback</h3>
+                <p>
+                    I'd love to hear your thoughts about my website, or any suggestions you might have.
+                    Your feedback helps me improve!
+                </p>
+            </div>
+        </div>
+
+        <section class="feedback-display">
+            <div class="feedback-top">
+                <h2 class="feedback-title">Feedback</h2>
+
+                <div id="authNotice" class="auth-notice"></div>
+
+                <div class="toolbar">
+                    <label for="sortSelect">Sort:</label>
+                    <select id="sortSelect">
+                        <option value="dateDesc">Newest</option>
+                        <option value="dateAsc">Oldest</option>
+                        <option value="userAsc">User A-Z</option>
+                        <option value="userDesc">User Z-A</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="commentFormWrap" class="feedback-form">
+                <div class="form-group">
+                    <label for="commentText">Your comment</label>
+                    <textarea id="commentText" rows="3" placeholder="Write something..."></textarea>
+                </div>
+
+                <button id="btnSubmit" type="button" class="submit-btn">Post</button>
+            </div>
+
+            <div id="commentsList" class="comments-list"></div>
+        </section>
+
+
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script src="~/js/feedback.js"></script>
+
+    </main>
+</body>
+
+</html>
